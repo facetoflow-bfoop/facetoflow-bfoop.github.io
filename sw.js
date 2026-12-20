@@ -1,5 +1,5 @@
 // 조문 암기 오프라인 캐시. VER를 바꾸면 화면 파일을 새로 받음
-const VER='202612201108',SHELL='shell-'+VER,DATA='data-v1',FONT='font-v1';
+const VER='202612201111',SHELL='shell-'+VER,DATA='data-v1',FONT='font-v1';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./privacy.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shell-')&&k!=SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
