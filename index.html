@@ -327,6 +327,7 @@ body.pen [data-tx]{touch-action:none;-webkit-user-select:none;user-select:none;c
 
 .prl{position:fixed;right:8px;top:50%;translate:0 -50%;z-index:60;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px #0002}
 .prl[hidden]{display:none}
+.prt{outline:1.5px solid #3182f6;outline-offset:-1.5px}
 .prb{width:42px;height:42px;display:grid;place-items:center;border-radius:12px!important;border:0!important;background:transparent!important;color:var(--ink)!important;padding:0}
 .prb svg{width:22px;height:22px}.prb .pci{font-size:13px}
 .prb[aria-pressed=true]{background:#3182f6!important;color:#fff!important}
@@ -453,10 +454,10 @@ function prlT(){const v=$('v-list');if(!v||v.hidden||S.mode=='b'||(typeof TUO!='
  document.querySelectorAll('#list [data-pen="u"]').forEach(p=>{const a=p.closest('[id^="a"]');if(!a)return;const r=a.getBoundingClientRect(),o=Math.min(r.bottom,H)-Math.max(r.top,0);if(o>bv){bv=o;best=a}});return best}
 function prlS(){let w=$('prl');if(!w){w=document.createElement('div');w.id='prl';w.className='prl';w.setAttribute('role','toolbar');w.setAttribute('aria-label','펜 도구');document.body.append(w);
   w.addEventListener('click',e=>{const b=e.target.closest('[data-rpi]');if(!b||!PRA||!document.contains(PRA))return;const t=PRA.querySelectorAll('.pnb,.pcl')[+b.dataset.rpi];if(t&&!t.disabled){t.click();setTimeout(prlS,60)}})}
- const a=prlT();document.body.classList.toggle('prl-on',!!a);if(!a){w.hidden=true;PRA=null;return}w.hidden=false;
+ const a=prlT();document.body.classList.toggle('prl-on',!!a);document.querySelectorAll('.prt').forEach(e=>{if(e!==a)e.classList.remove('prt')});if(a)a.classList.add('prt');if(!a){w.hidden=true;PRA=null;return}w.hidden=false;
  const bs=[...a.querySelectorAll('.pnb,.pcl')],key=a.id+bs.map(b=>b.getAttribute('aria-pressed')+b.disabled).join();if(PRA===a&&w.dataset.k==key)return;PRA=a;w.dataset.k=key;
  w.innerHTML=bs.map((b,k)=>{const pc=b.classList.contains('pcl'),ic=pc?(b.dataset.pundo!=null?PRU:PRC):b.innerHTML;return `<button class="prb${pc?' prx':''}" data-rpi="${k}" aria-label="${b.getAttribute('aria-label')||''}" ${b.hasAttribute('aria-pressed')?`aria-pressed="${b.getAttribute('aria-pressed')}"`:''} ${b.disabled?'disabled':''}>${ic}</button>`}).join('')}
-addEventListener('scroll',()=>prlS(),{passive:true});addEventListener('resize',()=>prlS());document.addEventListener('click',()=>setTimeout(prlS,80));setInterval(prlS,600);
+addEventListener('scroll',()=>prlS(),{passive:true});addEventListener('resize',()=>prlS());document.addEventListener('click',()=>setTimeout(prlS,80));setInterval(prlS,600);{let q=0;const L=document.getElementById('list');if(L)new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;prlS()})}}).observe(L,{childList:true,subtree:true})}
 function tutset(){return `<div class="tc"><p class="lb">사용법</p><button class="tub" data-tur="">사용법 안내 다시 보기</button><p class="sm" id="tum" role="status"></p></div>`}
 const TU={
 laws:[['#laws li .pl.p1','법 들어가기','법·령·칙 버튼을 눌러 그 법을 공부해요. 왼쪽 원은 외운 비율이에요.',e=>e.parentElement],
