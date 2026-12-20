@@ -1,8 +1,15 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.facetoflow.jomun",
-        "sha256_cert_fingerprints": ["B3:38:49:5D:D9:26:B4:F6:F0:B7:12:63:25:B3:69:5E:2C:B6:3F:E9:8E:68:CD:56:ED:1D:E7:97:25:CD:1C:24"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.facetoflow.jomun",
+      "sha256_cert_fingerprints": [
+        "B3:38:49:5D:D9:26:B4:F6:F0:B7:12:63:25:B3:69:5E:2C:B6:3F:E9:8E:68:CD:56:ED:1D:E7:97:25:CD:1C:24",
+        "5B:69:77:24:11:94:34:ED:4D:CD:29:9B:BB:D4:C6:1F:37:93:6F:40:3F:42:55:4D:84:99:A2:53:1A:26:B8:E7"
+      ]
+    }
+  }
+]
