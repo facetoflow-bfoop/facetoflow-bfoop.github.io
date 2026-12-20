@@ -1,0 +1,13 @@
+name: 법제처 연결 확인
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 법제처 API 호출 시험
+        env:
+          OC: ${{ secrets.LAW_OC }}
+        run: |
+          if [ -z "$OC" ]; then echo "LAW_OC 비밀값이 없어요"; exit 1; fi
+          curl -s -G "https://www.law.go.kr/DRF/lawSearch.do" --data-urlencode "OC=$OC" --data-urlencode "target=law" --data-urlencode "type=XML" --data-urlencode "query=행정소송법" -o r.xml -w "HTTP %{http_code}\n" || true
+          if grep -q "<law " r.xml || grep -q "<법령명한글>" r.xml; then echo "성공: 법제처에서 받아올 수 있어요"; else echo "실패. 응답 앞부분:"; head -c 400 r.xml | sed "s/$OC/***/g"; exit 1; fi
