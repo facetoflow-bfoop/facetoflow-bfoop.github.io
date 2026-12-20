@@ -320,7 +320,14 @@ body.pen [data-tx]{touch-action:none;-webkit-user-select:none;user-select:none;c
 .dzl summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px;transition:rotate .15s}.dzl:not([open]) summary::after{rotate:-45deg;translate:0 0}
 .dzl summary small{font-weight:500;color:var(--sub)}.dzl p{margin:0 0 12px;font-size:20px;font-weight:700;letter-spacing:.02em;word-break:keep-all;line-height:1.5}.dzl p i{font-style:normal;color:var(--sub);margin:0 4px;font-weight:400}
 
-.okw{display:flex;align-items:center;gap:8px}.okw .kmo button{min-height:30px;padding:0 10px;font-size:13px}
+
+.opc{flex-direction:row!important;gap:8px!important;flex-wrap:wrap}
+.tgl{position:relative;display:inline-flex!important;align-items:center;gap:6px;min-height:36px!important;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--sub);border:1.5px solid var(--line)}
+.tgl input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tgl span::after{content:" 숨김";font-weight:600}
+.tgl:has(input:checked){background:#3182f6;color:#fff;border-color:#3182f6}
+.tgl:has(input:checked) span::before{content:"✓ "}.tgl:has(input:checked) span::after{content:""}
+.tgl:has(input:focus-visible){outline:2px solid #3182f6;outline-offset:2px}
 
 .dzt{font-style:normal;margin-left:8px;padding:1px 7px;border-radius:8px;font-size:.8em;font-weight:700;letter-spacing:.04em;color:light-dark(#15803d,#5ee08a);background:light-dark(#15803d14,#5ee08a1f);white-space:nowrap;user-select:none}
 .dzr{padding:0 0 10px}.dzr p{display:grid;grid-template-columns:30px 1fr;margin:0 0 4px;font-size:17px;font-weight:700;line-height:1.5;word-break:keep-all}.dzr p b{color:var(--sub);font-weight:600}.dzr p i{font-style:normal;color:var(--sub);margin:0 3px;font-weight:400}
@@ -349,7 +356,7 @@ body.pen .lx{touch-action:none;-webkit-user-select:none;user-select:none}
 <section id="v-list" hidden>
 <header class="top"><div class="w"><button class="back" id="lbk"></button><h1 id="lh1"></h1><p id="lp"></p><div class="bars" id="bars"></div></div></header>
 <div class="tool"><div class="w"><div class="seg" id="seg"></div><div class="chips" id="chips"></div></div></div>
-<div class="w"><div class="opt"><input type="search" id="q" placeholder="조문 번호나 단어 검색" aria-label="조문 검색"><div class="opc"><div class="okw"><label><input type="checkbox" id="kwo">전체 키워드</label><div class="kmo" id="kmg" role="group" aria-label="키워드 자동 또는 직접"><button data-km="1">자동</button><button data-km="0">직접</button></div></div><label><input type="checkbox" id="mco">전체 두문자</label></div></div>
+<div class="w"><div class="opt"><input type="search" id="q" placeholder="조문 번호나 단어 검색" aria-label="조문 검색"><div class="opc"><label class="tgl"><input type="checkbox" id="kwo"><span>전체 키워드</span></label><label class="tgl"><input type="checkbox" id="mco"><span>전체 두문자</span></label></div></div>
 <div class="rfb" id="rfL"></div><div id="nxs"></div><div id="list"></div>
 <footer class="end"><h2>바꾼 내용 복사</h2><p class="note">바꾼 순위, 빈칸, 두문자를 글로 복사해 채팅에 붙여 넣으세요. 체크한 내용은 이 기기에만 저장돼요.</p><div class="act"><button id="copy">검수 결과 복사</button></div><textarea id="out" readonly hidden aria-label="검수 결과"></textarea>
 <p class="note" style="margin-top:20px"><span id="src"></span></p></footer></div>
