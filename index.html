@@ -319,6 +319,14 @@ body.pen [data-tx]{touch-action:none;-webkit-user-select:none;user-select:none;c
 .dzl summary{min-height:40px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:light-dark(#15803d,#5ee08a);cursor:pointer;list-style:none}.dzl summary::-webkit-details-marker{display:none}
 .dzl summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px;transition:rotate .15s}.dzl:not([open]) summary::after{rotate:-45deg;translate:0 0}
 .dzl summary small{font-weight:500;color:var(--sub)}.dzl p{margin:0 0 12px;font-size:20px;font-weight:700;letter-spacing:.02em;word-break:keep-all;line-height:1.5}.dzl p i{font-style:normal;color:var(--sub);margin:0 4px;font-weight:400}
+
+.tuo{position:fixed;inset:0;z-index:9999}.tum{position:fixed;background:rgba(0,0,0,.6)}
+.tuh{position:fixed;border-radius:14px;outline:2px solid #fff;pointer-events:none}
+.tub2{position:fixed;background:var(--card,#fff);color:var(--ink,#111);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.tub2 .tun{margin:0;font-size:13px;font-weight:700;color:#3182f6}.tub2 h2{margin:4px 0 6px;font-size:19px;font-weight:800}.tub2 .tud{margin:0;font-size:15.5px;line-height:1.55;word-break:keep-all}
+.tuf{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.tuf button{min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700;border:0}
+.tus{background:transparent!important;color:var(--sub)!important}.tus[hidden]{display:none}.tux{background:#3182f6!important;color:#fff!important;min-width:96px}
+.tub{width:100%;min-height:46px;border-radius:12px!important;font-size:15px;font-weight:700;border:1.5px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important}
 </style>
 <section id="v-list" hidden>
 <header class="top"><div class="w"><button class="back" id="lbk"></button><h1 id="lh1"></h1><p id="lp"></p><div class="bars" id="bars"></div></div></header>
@@ -424,7 +432,46 @@ var DLP=null;
 document.addEventListener('change',e=>{if(e.target.id!='bif')return;const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('bkm');f.text().then(t=>{let j;try{j=JSON.parse(t)}catch(x){j=null}
 if(!j||j.app!='jomun'||!j.data||typeof j.data!='object'||!Object.keys(j.data).every(k=>k.startsWith('jomun-')&&typeof j.data[k]=='string')){if(m)m.textContent='이 앱에서 내보낸 기록 파일이 아니에요.';return}
 const n=Object.keys(j.data).filter(k=>k!='jomun-ui').length;cfm('기록을 불러올까요?',`지금 기록은 지워지고, 파일의 기록(법 ${n}개)으로 바뀌어요.`,()=>{try{for(const k of bKeys())localStorage.removeItem(k);for(const[k,v]of Object.entries(j.data))localStorage.setItem(k,v)}catch(x){if(m)m.textContent='불러오지 못했어요. 저장 공간을 확인해 주세요.';return}location.hash='more';location.reload()},$('mr').querySelector('[data-bi]'))})});
-function more(){const t=G.th||'';$('mr').innerHTML=`<div class="tc li"><button class="rw ni" data-go="exam"><span><b>시험 바꾸기</b><small>지금: ${E(EX[G.ex]?G.ex:'모든 법')}</small></span><span></span></button></div><div class="tc"><p class="lb">화면</p><div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['','기기 설정'],['light','밝게'],['dark','어둡게']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t==k}">${n}</button>`).join('')}</div></div>${colset()}${bakset()}<div class="tc li"><a class="rw ni" href="mailto:facetoflow@naver.com?subject=${encodeURIComponent('조문 암기 오류 신고')}"><span><b>오류 신고</b><small>틀린 조문이나 어색한 빈칸을 알려주세요</small></span><span></span></a></div><div class="tc"><p class="lb">알아두세요</p><p>조문은 법제처 국가법령정보센터에서 가져왔어요. 빈칸과 해설은 이 앱이 만든 학습 자료라 틀릴 수 있어요. 시험별 법 목록은 확인 중인 초안이에요.</p><p class="sm" style="margin-top:12px">FaceToFlow · 데모</p></div><div style="height:20px"></div>`}
+function tutset(){return `<div class="tc"><p class="lb">사용법</p><button class="tub" data-tur="">사용법 안내 다시 보기</button><p class="sm" id="tum" role="status"></p></div>`}
+const TU={
+laws:[['#laws li .pl.p1','법 들어가기','법·령·칙 버튼을 눌러 그 법을 공부해요. 왼쪽 원은 외운 비율이에요.',e=>e.parentElement],
+ ['#led','순서편집','법 순서를 바꾸거나, 안 보는 법을 숨길 수 있어요.'],
+ ['#tabs','아래 메뉴','법을 고른 뒤 마인드맵·조문·빈칸을 오가요. 설정에서 색상과 기록 백업을 할 수 있어요.']],
+pick:[['#v-pick .pc','공부 방법 고르기','요약본, 조문, 마인드맵, 빈칸 중에 골라 시작해요. 아래 메뉴로 언제든 바꿀 수 있어요.',e=>e.parentElement]],
+map:[['#v-map [data-vw]','보기 방식','조 번호만 볼지, 제목까지 볼지 골라요.',e=>e.parentElement],
+ ['#v-map [data-rf]','순위 골라 보기','중요도를 매긴 조만 골라 볼 수 있어요. 초기화는 이 법의 중요도를 모두 지워요.',e=>e.parentElement],
+ ['#zf','화면맞춤','구조도 전체를 한 화면에 맞춰요. 다시 누르면 원래 크기로 돌아가요.'],
+ ['#v-map [data-n]','조 누르기','조를 누르면 본문을 보고 중요도를 바로 정할 수 있어요. 화면은 끌어서 움직여요.']],
+jo:[['#q','검색','조 번호나 낱말로 조문을 찾아요.'],
+ ['.opc','한 번에 숨기기','전체 키워드를 끄면 키워드·밑줄·형광펜이, 전체 두문자를 끄면 동그라미가 숨겨져요.'],
+ ['#v-list [data-rf]','순위 골라 보기','중요도를 매긴 조만 골라 볼 수 있어요.',e=>e.parentElement],
+ ['#list [data-o]','조 펼치기','조 제목을 누르면 본문이 펼쳐져요. 펼친 조문에서 중요도와 펜을 쓸 수 있어요.']],
+art:[['#list .rkt','중요도','이 조의 중요도를 1~3순위로 정해요. 마인드맵 색에도 바로 반영돼요.'],
+ ['#list .kmo','키워드 자동·직접','자동은 앱이 고른 키워드를 보여주고, 직접은 내가 칠한 것만 보여줘요.'],
+ ['#list [data-pen="u"]','밑줄·형광펜·동그라미','버튼을 고르고 글자를 문지르면 칠해져요. 다시 문지르면 지워져요. 동그라미 친 글자는 두문자 칸에 모여요. 옆 버튼으로 되돌리기와 초기화를 해요.',e=>e.parentElement]],
+bk:[['#list [data-bk]','빈칸 자동·직접','자동은 키워드가 빈칸이 되고, 직접은 내가 형광펜 칠한 곳이 빈칸이 돼요.',e=>e.parentElement],
+ ['#list [data-o]','빈칸 풀기','조를 펼치고 빈칸을 누르면 답이 보여요.']]};
+let TUO=null;
+function tuVis(e){if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!='hidden'&&!e.closest('[hidden]')}
+function tuKey(){const v=[...document.querySelectorAll('main>section,section[id^=v-]')].find(x=>!x.hidden&&x.id&&x.id.startsWith('v-'));if(!v)return null;const id=v.id.slice(2);
+ if(id=='laws')return document.querySelector('#laws li .pl.p1')?'laws':null;if(id=='pick'||id=='map')return id;
+ if(id=='list'){if(S.mode=='b')return 'bk';const o=[...document.querySelectorAll('#list .rkt')].some(tuVis);return o?'art':'jo'}return null}
+function tuChk(){if(TUO||!$('pop').hidden||($('cfm')&&!$('cfm').hidden))return;if(navigator.webdriver&&!localStorage.getItem('tut-test'))return;G.tut=G.tut||{};if(G.tut.off)return;const k=tuKey();if(!k||G.tut[k])return;
+ const st=TU[k].map(([q,t,d,f])=>{const e=[...document.querySelectorAll(q)].find(tuVis);return e?{e:f?f(e):e,t,d}:null}).filter(Boolean);if(!st.length)return;tuOpen(k,st)}
+function tuOpen(k,st){const o=document.createElement('div');o.className='tuo';o.innerHTML='<i class="tum"></i><i class="tum"></i><i class="tum"></i><i class="tum"></i><div class="tuh"></div><div class="tub2" role="dialog" aria-modal="true" aria-labelledby="tut"><p class="tun"></p><h2 id="tut"></h2><p class="tud"></p><div class="tuf"><button class="tus">건너뛰기</button><button class="tux">다음</button></div></div>';document.body.append(o);TUO={k,st,i:0,o};
+ o.querySelector('.tus').onclick=()=>{G.tut=G.tut||{};G.tut.off=1;tuEnd()};o.querySelector('.tux').onclick=()=>{TUO.i++;TUO.i<TUO.st.length?tuShow():tuEnd()};o.addEventListener('click',e=>e.stopPropagation());tuShow()}
+function tuShow(){const{st,i,o}=TUO,s=st[i],e=s.e;const fx=getComputedStyle(e).position=='fixed'||e.closest('#tabs');if(!fx)e.scrollIntoView({block:'center'});
+ o.querySelector('.tun').textContent=`${i+1} / ${st.length}`;o.querySelector('#tut').textContent=s.t;o.querySelector('.tud').textContent=s.d;o.querySelector('.tux').textContent=i==st.length-1?'알겠어요':'다음';
+ o.querySelector('.tus').hidden=i==st.length-1;setTimeout(tuPos,fx?0:260);o.querySelector('.tux').focus({preventScroll:true})}
+function tuPos(){if(!TUO)return;const{st,i,o}=TUO,r=st[i].e.getBoundingClientRect(),p=6,h=o.querySelector('.tuh'),b=o.querySelector('.tub2'),W=innerWidth,H=innerHeight;
+ const t=Math.max(4,r.top-p),l=Math.max(4,r.left-p),w=Math.min(W-8,r.width+p*2),hh=Math.min(H-8,r.bottom+p)-t;const H2=Math.max(hh,20);Object.assign(h.style,{top:t+'px',left:l+'px',width:w+'px',height:H2+'px'});const m=o.querySelectorAll('.tum'),R=(e,a,b,c,d)=>Object.assign(e.style,{top:a+'px',left:b+'px',width:Math.max(0,c)+'px',height:Math.max(0,d)+'px'});R(m[0],0,0,W,t);R(m[1],t+H2,0,W,H-t-H2);R(m[2],t,0,l,H2);R(m[3],t,l+w,W-l-w,H2);
+ const bw=Math.min(340,W-24),bl=Math.min(Math.max(12,r.left+r.width/2-bw/2),W-bw-12);b.style.width=bw+'px';b.style.left=bl+'px';const bh=b.offsetHeight;
+ if(t+hh+12+bh<H-8){b.style.top=(t+hh+12)+'px'}else if(t-12-bh>8){b.style.top=(t-12-bh)+'px'}else{b.style.top=Math.max(8,(H-bh)/2)+'px'}}
+function tuEnd(){if(!TUO)return;G.tut=G.tut||{};G.tut[TUO.k]=1;TUO.o.remove();TUO=null;save()}
+addEventListener('resize',tuPos);addEventListener('scroll',()=>{if(TUO)tuPos()},true);
+setInterval(tuChk,700);
+document.addEventListener('click',e=>{if(e.target.closest('[data-tur]')){G.tut={};save();const m=$('tum');if(m)m.textContent='각 화면에 처음 들어갈 때 안내가 다시 나와요.'}});
+function more(){const t=G.th||'';$('mr').innerHTML=`<div class="tc li"><button class="rw ni" data-go="exam"><span><b>시험 바꾸기</b><small>지금: ${E(EX[G.ex]?G.ex:'모든 법')}</small></span><span></span></button></div><div class="tc"><p class="lb">화면</p><div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['','기기 설정'],['light','밝게'],['dark','어둡게']].map(([k,n])=>`<button data-th="${k}" aria-pressed="${t==k}">${n}</button>`).join('')}</div></div>${colset()}${bakset()}${tutset()}<div class="tc li"><a class="rw ni" href="mailto:facetoflow@naver.com?subject=${encodeURIComponent('조문 암기 오류 신고')}"><span><b>오류 신고</b><small>틀린 조문이나 어색한 빈칸을 알려주세요</small></span><span></span></a></div><div class="tc"><p class="lb">알아두세요</p><p>조문은 법제처 국가법령정보센터에서 가져왔어요. 빈칸과 해설은 이 앱이 만든 학습 자료라 틀릴 수 있어요. 시험별 법 목록은 확인 중인 초안이에요.</p><p class="sm" style="margin-top:12px">FaceToFlow · 데모</p></div><div style="height:20px"></div>`}
 let LFROM='pick';
 const EXI={'감정평가사':['#7c5cff','<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'],'공인노무사':['#14b8a6','<path d="M3 19h18M5 16a7 7 0 0 1 14 0zM10 9.500V5.500h4v4"/>'],'세무사':['#f97316','<path d="M6 7l2.500 10L12 9l3.500 8L18 7M5 12.500h14"/>'],'공인회계사':['#64748b','<path d="M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"/>'],'변리사':['#e2479b','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3z"/>'],'법무사':['#4f46e5','<path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h2"/>'],'관세사':['#0ea5e9','<path d="M3 15h18l-2.500 5h-13zM6 15V9.500h12V15M10 9.500V5h4v4.500"/>'],'변호사':['#3182f6','<path d="M12 4v16M7 20h10M5 7.500h14M5 7.500 2.500 13a2.500 2.500 0 0 0 5 0zM19 7.500 16.500 13a2.500 2.500 0 0 0 5 0z"/>'],'':['#8b95a1','<path d="M5 4.500h10.500A3.500 3.500 0 0 1 19 8v11.500H8.500A3.500 3.500 0 0 1 5 16zM8.500 19.500a2 2 0 0 1 0-4H19"/>']};
 function exV(){$('exams').innerHTML=[...Object.keys(EX),''].map(x=>{const c=EXI[x]||EXI[''],n=x?[...new Set(EX[x].flatMap(g=>g[1]))].length:IDX.filter(x=>!x.up).length;return `<li><button class="go" data-ex="${x}"><b>${x||'모든 법 보기'}</b><span>${n}개 법</span></button></li>`}).join('')}
