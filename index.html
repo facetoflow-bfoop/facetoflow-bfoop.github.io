@@ -322,6 +322,15 @@ body.pen [data-tx]{touch-action:none;-webkit-user-select:none;user-select:none;c
 
 .okw{display:flex;align-items:center;gap:8px}.okw .kmo button{min-height:30px;padding:0 10px;font-size:13px}
 
+.prl{position:fixed;right:8px;top:50%;translate:0 -50%;z-index:60;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px #0002}
+.prl[hidden]{display:none}
+.prb{width:42px;height:42px;display:grid;place-items:center;border-radius:12px!important;border:0!important;background:transparent!important;color:var(--ink)!important;padding:0}
+.prb svg{width:22px;height:22px}.prb .pci{font-size:13px}
+.prb[aria-pressed=true]{background:#3182f6!important;color:#fff!important}
+.prb:disabled{opacity:.3}.prx{border-top:1px solid var(--line)!important;border-radius:0 0 12px 12px!important}
+.prb.prx+.prb.prx{border-top:0!important}
+@media (max-width:820px){body.prl-on #list{padding-right:50px}}
+
 .tuo{position:fixed;inset:0;z-index:9999}.tum{position:fixed;background:rgba(0,0,0,.6)}
 .tuh{position:fixed;border-radius:14px;outline:2px solid #fff;pointer-events:none}
 .tub2{position:fixed;background:var(--card,#fff);color:var(--ink,#111);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -435,6 +444,16 @@ document.addEventListener('change',e=>{if(e.target.id!='bif')return;const f=e.ta
 if(!j||j.app!='jomun'||!j.data||typeof j.data!='object'||!Object.keys(j.data).every(k=>k.startsWith('jomun-')&&typeof j.data[k]=='string')){if(m)m.textContent='이 앱에서 내보낸 기록 파일이 아니에요.';return}
 const n=Object.keys(j.data).filter(k=>k!='jomun-ui').length;cfm('기록을 불러올까요?',`지금 기록은 지워지고, 파일의 기록(법 ${n}개)으로 바뀌어요.`,()=>{try{for(const k of bKeys())localStorage.removeItem(k);for(const[k,v]of Object.entries(j.data))localStorage.setItem(k,v)}catch(x){if(m)m.textContent='불러오지 못했어요. 저장 공간을 확인해 주세요.';return}location.hash='more';location.reload()},$('mr').querySelector('[data-bi]'))})});
 function kmgU(){const g=document.getElementById('kmg');if(g)g.querySelectorAll('[data-km]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.km=='1')==!!S.kw)))}
+const PRU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',PRC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
+let PRA=null;
+function prlT(){const v=$('v-list');if(!v||v.hidden||S.mode=='b'||(typeof TUO!='undefined'&&TUO))return null;const H=innerHeight-(($('tabs')||{}).offsetHeight||0);let best=null,bv=60;
+ document.querySelectorAll('#list [data-pen="u"]').forEach(p=>{const a=p.closest('[id^="a"]');if(!a)return;const r=a.getBoundingClientRect(),o=Math.min(r.bottom,H)-Math.max(r.top,0);if(o>bv){bv=o;best=a}});return best}
+function prlS(){let w=$('prl');if(!w){w=document.createElement('div');w.id='prl';w.className='prl';w.setAttribute('role','toolbar');w.setAttribute('aria-label','펜 도구');document.body.append(w);
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-rpi]');if(!b||!PRA||!document.contains(PRA))return;const t=PRA.querySelectorAll('.pnb,.pcl')[+b.dataset.rpi];if(t&&!t.disabled){t.click();setTimeout(prlS,60)}})}
+ const a=prlT();document.body.classList.toggle('prl-on',!!a);if(!a){w.hidden=true;PRA=null;return}w.hidden=false;
+ const bs=[...a.querySelectorAll('.pnb,.pcl')],key=a.id+bs.map(b=>b.getAttribute('aria-pressed')+b.disabled).join();if(PRA===a&&w.dataset.k==key)return;PRA=a;w.dataset.k=key;
+ w.innerHTML=bs.map((b,k)=>{const pc=b.classList.contains('pcl'),ic=pc?(b.dataset.pundo!=null?PRU:PRC):b.innerHTML;return `<button class="prb${pc?' prx':''}" data-rpi="${k}" aria-label="${b.getAttribute('aria-label')||''}" ${b.hasAttribute('aria-pressed')?`aria-pressed="${b.getAttribute('aria-pressed')}"`:''} ${b.disabled?'disabled':''}>${ic}</button>`}).join('')}
+addEventListener('scroll',()=>prlS(),{passive:true});addEventListener('resize',()=>prlS());document.addEventListener('click',()=>setTimeout(prlS,80));setInterval(prlS,600);
 function tutset(){return `<div class="tc"><p class="lb">사용법</p><button class="tub" data-tur="">사용법 안내 다시 보기</button><p class="sm" id="tum" role="status"></p></div>`}
 const TU={
 laws:[['#laws li .pl.p1','법 들어가기','법·령·칙 버튼을 눌러 그 법을 공부해요. 왼쪽 원은 외운 비율이에요.',e=>e.parentElement],
