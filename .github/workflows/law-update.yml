@@ -1,0 +1,51 @@
+name: 법령 자동 업데이트
+on:
+  schedule:
+    - cron: '0 0 1 * *'   # 매달 1일 오전 9시(한국)
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '시험만 하기(사이트에 안 올림)'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: law-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 법제처에서 법 받기
+        env:
+          OC: ${{ secrets.LAW_OC }}
+          LAW_API: /tmp/api
+        run: python build/tools/get_all.py
+      - name: 앱 데이터 만들기
+        working-directory: build
+        env:
+          LAW_API: /tmp/api
+        run: |
+          python conv.py > /tmp/conv.txt; head -3 /tmp/conv.txt; grep "행정소송법 개정" /tmp/conv.txt || true
+          python bundle.py && python sums.py && python patch.py > /dev/null && python meta.py
+      - name: 바뀐 조문 비교
+        id: diff
+        run: python build/tools/diff.py d build/d "build/changes/$(date -u +%Y-%m).md"
+      - name: 사이트에 반영
+        if: ${{ steps.diff.outputs.changed != '0' && !(github.event_name == 'workflow_dispatch' && inputs.dry) }}
+        run: |
+          JW=$PWD/build JO=/tmp/site python build/mksite.py
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name build ! -name README.md -exec rm -rf {} +
+          cp -r /tmp/site/. .
+          git config user.name "facetoflow-bfoop"
+          git config user.email "facetoflow-bfoop@users.noreply.github.com"
+          git add -A
+          git commit -m "법령 자동 업데이트 $(date -u +%Y-%m) (바뀐 조문 ${{ steps.diff.outputs.changed }}개)"
+          git push
+      - name: 결과 남기기
+        if: always()
+        run: cat build/changes/*.md 2>/dev/null | tail -80 >> "$GITHUB_STEP_SUMMARY" || true
