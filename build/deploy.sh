@@ -7,7 +7,7 @@ cd $R && git pull -q site main
 if ! cmp -s build/idx.json ~/work/idx.json; then echo "법 데이터 새로 받아옴"; rm -rf ~/work/d && cp -r d ~/work/d && cp build/idx.json ~/work/idx.json; (cd ~/work && python3 patch.py >/dev/null && python3 meta.py); fi
 cd ~/work && cp index.html /mnt/user-data/outputs/pub/index.html && python3 mksite.py >/dev/null
 cd $R
-find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name build ! -name README.md ! -name CNAME -exec rm -rf {} +
+find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name build ! -name README.md ! -name CNAME ! -name ads.txt -exec rm -rf {} +
 cp -r ~/work/site/. .
 find build -mindepth 1 -maxdepth 1 ! -name .gitignore ! -name changes -exec rm -rf {} +
 (cd ~/work && tar cf - --exclude=./d --exclude=./site --exclude=__pycache__ --exclude=./index.html --exclude=./page.html --exclude='*_before*' --exclude='./*.png' --exclude='*검수*' --exclude='./t[0-9]*.py' --exclude=./t.py .) | tar xf - -C build
