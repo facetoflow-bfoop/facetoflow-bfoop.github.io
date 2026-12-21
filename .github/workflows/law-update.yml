@@ -39,7 +39,7 @@ jobs:
         if: ${{ steps.diff.outputs.changed != '0' && !(github.event_name == 'workflow_dispatch' && inputs.dry) }}
         run: |
           JW=$PWD/build JO=/tmp/site python build/mksite.py
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name build ! -name README.md ! -name CNAME -exec rm -rf {} +
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name build ! -name README.md ! -name CNAME ! -name ads.txt -exec rm -rf {} +
           cp -r /tmp/site/. .
           git config user.name "facetoflow-bfoop"
           git config user.email "facetoflow-bfoop@users.noreply.github.com"
