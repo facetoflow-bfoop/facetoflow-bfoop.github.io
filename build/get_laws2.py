@@ -33,16 +33,16 @@ nz = lambda s: re.sub(r"[\sㆍ·]", "", s or "")
 
 def call(page, key, **p):
     url = BASE + page + "?" + urllib.parse.urlencode({"OC": key, "type": "XML", **p})
-    for n in range(3):
+    for n in range(6):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 t = r.read().decode("utf-8", "replace")
             time.sleep(1)
             return t
         except Exception as e:
             err = type(e).__name__
-            time.sleep(3 * (n + 1))
+            time.sleep(10 * (n + 1))
     raise RuntimeError("연결 실패 " + err)
 
 
