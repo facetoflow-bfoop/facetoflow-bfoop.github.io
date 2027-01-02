@@ -23,6 +23,6 @@ R=[
 ]
 def run(s):
     miss=[a for a,b in R if a not in s]
-    if miss: print('copy.py 못 찾음:',[m[:20] for m in miss])
+    if miss: print('copytxt.py 못 찾음:',[m[:20] for m in miss])
     for a,b in R:s=s.replace(a,b)
     return s

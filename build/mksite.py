@@ -14,7 +14,7 @@ s=s.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+head,1
 reg="<script>if('serviceWorker'in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>"
 i=s.rindex('</body>');s=s[:i]+reg+s[i:]
 open(os.path.join(O,'index.html'),'w',encoding='utf-8').write(s)
-shutil.copytree(os.path.join(W,'d'),os.path.join(O,'d'))
+shutil.copytree(os.path.join(W,'d'),os.path.join(O,'d'),ignore=lambda d,ns:[n for n in ns if re.fullmatch(r'[lr]\d+\.json',n)])  # 앱은 lc/rc 묶음만 씀
 for n in os.listdir(os.path.join(W,'pwa')):
     q=os.path.join(W,'pwa',n);shutil.copytree(q,os.path.join(O,n)) if os.path.isdir(q) else shutil.copy(q,O)
 sw=open(os.path.join(O,'sw.js')).read().replace('__VER__',time.strftime('%Y%m%d%H%M'))
